@@ -99,7 +99,7 @@ INSERT INTO recipes (recipe_id, name, meal_type, prep_time_mins, servings, notes
 (9,  'Spicy Beyond Beef Patty',                           'Lunch/Dinner', 10,  4, 'Seasoned smashed patty only'),
 (10, 'Cottage Cheese Pizza with Turkey Pepperoni',        'Lunch/Dinner', 20,  2, '2-ingredient dough topped with sauce, mozzarella, turkey pepperoni'),
 (11, 'Tangy Banana Pepper & Lime Salad',                  'Lunch/Dinner', 20,  4, 'Meal-prep salad with banana pepper brine dressing'),
-(12, 'Spicy Shrimp & Black Fungus Ramen',                 'Lunch/Dinner', 15,  1, 'Leftover broth not consumed (absorption_factor = 0.25)'),
+(12, 'Spicy Shrimp Ramen',                 'Lunch/Dinner', 15,  1, 'Leftover broth not consumed (absorption_factor = 0.25)'),
 (13, 'Seasoned Atlantic Salmon & Bistro Potato Wedges',   'Lunch/Dinner', 20,  1, '1 frozen salmon fillet + 1 serving potato wedges'),
 (14, 'Spicy Ground Beef Protein Lentil Pasta',            'Lunch/Dinner', 35,  4, 'Counts toward max 2x/week beef/tuna limit'),
 (15, 'Chinese Fruit & Herbal Tea',                        'Snack',        35,  1, 'Brewed in cast iron teapot'),

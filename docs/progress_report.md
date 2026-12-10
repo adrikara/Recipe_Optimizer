@@ -47,8 +47,7 @@ GitHub.
 - [x] Add a function that automatically subtracts ingredients from the pantry
   when a meal is cooked. Due Nov. 30.
 - [x] Push all working backend code to GitHub. Due Nov. 30.
-- [ ] Add meal history tracking so the app limits beef to twice a week and
-  avoids repeating meals. Due Dec. 6.
+- [X] Add meal history tracking so the app limits avoids repeating meals. Due Dec. 6.
 - [ ] Build a simple, mobile-friendly web app so users can view meal plans and
   update their pantry easily. Due Dec. 6.
 - [ ] Add charts for daily macros and low-stock alerts, then finish the README

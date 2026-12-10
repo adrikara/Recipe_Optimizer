@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS ingredients (
     carbs_per_100g REAL NOT NULL,
     fat_per_100g REAL NOT NULL,
     fiber_per_100g REAL NOT NULL,
-    contains_pork INTEGER DEFAULT 0
+    contains_pork INTEGER DEFAULT 0,
+    unit_label TEXT NOT NULL DEFAULT 'pack',
+    grams_per_unit REAL NOT NULL DEFAULT 100.0
 );
 
 -- 2. PANTRY INVENTORY TABLE
@@ -62,7 +64,7 @@ CREATE TABLE IF NOT EXISTS meal_log (
     FOREIGN KEY (recipe_id) REFERENCES recipes(recipe_id)
 );
 
--- AUTO-CALCULATING MACRO VIEW (aliases r.name as recipe_name for optimizer.py)
+-- AUTO-CALCULATING MACRO VIEW
 CREATE VIEW IF NOT EXISTS v_recipe_macros_per_serving AS
 SELECT
     r.recipe_id,

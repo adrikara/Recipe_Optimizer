@@ -5,6 +5,12 @@ what is your project all about?
 
 tech stack/tools
 
+how you used AI tools
+- what tools?
+- How used?
+- What did you find yourself that you wanted the tools to do
+that it couldnt do/shortcomings/challenges
+
 Data Sources
 
 what is the Setup (for another classmate)

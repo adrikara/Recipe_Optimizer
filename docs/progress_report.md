@@ -50,8 +50,8 @@ GitHub.
 - [X] Add meal history tracking so the app limits avoids repeating meals. Due Dec. 6.
 - [ ] Build a simple, mobile-friendly web app so users can view meal plans and
   update their pantry easily. Due Dec. 6.
-- [ ] Add charts for daily macros and low-stock alerts, then finish the README
-  and final report. Due Dec. 10.
+- [X] Add charts for daily macros and low-stock alerts, then finish the README
+  and final report. Due Dec. 13.
 
 ## Red Flags
 

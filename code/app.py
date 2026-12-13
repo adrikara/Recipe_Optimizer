@@ -1,3 +1,5 @@
+import sqlite3
+from pathlib import Path
 import json
 import streamlit as st
 import pandas as pd
@@ -5,6 +7,16 @@ import altair as alt
 from google import genai
 from google.genai import types
 from optimizer import get_connection, optimize_daily_plan, log_cooked_meal
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "recipe_optimizer.db"
+
+if not DB_PATH.exists():
+    conn = sqlite3.connect(DB_PATH)
+    conn.executescript((BASE_DIR / "schema.sql").read_text(encoding="utf-8"))
+    conn.executescript((BASE_DIR / "seed.sql").read_text(encoding="utf-8"))
+    conn.commit()
+    conn.close()
 
 st.set_page_config(
     page_title="Macro & Pantry Optimizer",

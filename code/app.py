@@ -1,6 +1,6 @@
+import json
 import sqlite3
 from pathlib import Path
-import json
 import streamlit as st
 import pandas as pd
 import altair as alt
@@ -8,25 +8,47 @@ from google import genai
 from google.genai import types
 from optimizer import get_connection, optimize_daily_plan, log_cooked_meal
 
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "recipe_optimizer.db"
-
-if not DB_PATH.exists():
-    conn = sqlite3.connect(DB_PATH)
-    conn.executescript((BASE_DIR / "schema.sql").read_text(encoding="utf-8"))
-    conn.executescript((BASE_DIR / "seed.sql").read_text(encoding="utf-8"))
-    conn.commit()
-    conn.close()
-
 st.set_page_config(
     page_title="Macro & Pantry Optimizer",
     page_icon="🥗",
     layout="wide",
 )
 
+# ==========================================
+# SAFE ONE-TIME DATABASE INITIALIZATION
+# ==========================================
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "recipe_optimizer.db"
+
+
+@st.cache_resource
+def init_db_once():
+    needs_init = not DB_PATH.exists()
+    if not needs_init:
+        conn = sqlite3.connect(DB_PATH)
+        try:
+            count = conn.execute("SELECT COUNT(*) FROM ingredients;").fetchone()[0]
+            needs_init = (count == 0)
+        except sqlite3.OperationalError:
+            needs_init = True
+        finally:
+            conn.close()
+
+    if needs_init:
+        if DB_PATH.exists():
+            DB_PATH.unlink()
+        conn = sqlite3.connect(DB_PATH)
+        conn.executescript((BASE_DIR / "schema.sql").read_text(encoding="utf-8"))
+        conn.executescript((BASE_DIR / "seed.sql").read_text(encoding="utf-8"))
+        conn.commit()
+        conn.close()
+
+
+init_db_once()
+
 
 # ==========================================
-# HELPER: CUTE FOOD ICONS
+# HELPER: CUTE FOOD ICONS & STOCK BADGES
 # ==========================================
 def get_food_icon(name: str, category: str = "") -> str:
     n = name.lower()
@@ -58,7 +80,6 @@ def get_food_icon(name: str, category: str = "") -> str:
 def format_stock_badge(units: float, unit_label: str, grams: float) -> str:
     if grams <= 0:
         return "🔴 Empty (0g)"
-    # Show clean whole number if close to integer, otherwise 1 decimal
     u_str = f"{int(round(units))}" if abs(units - round(units)) < 0.05 else f"{units:.1f}"
     return f"**{u_str} {unit_label}** • {grams:.0f}g"
 

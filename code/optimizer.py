@@ -159,7 +159,7 @@ def optimize_daily_plan(batch_days=4, rotate_menu=False):
             prob += usage <= total_grams, f"Stock_Group_{grp}"
 
     # Run the math solver silently (msg=False hides verbose solver logs)
-    stats = prob.solve(pulp.PULP_CBC_CMD(msg=False))
+    stats = prob.solve(pulp.COIN_CMD(msg=False))
 
     # If no feasible meal plan exists with current pantry stock, let the user know
     if stats.status_str != "Optimal":

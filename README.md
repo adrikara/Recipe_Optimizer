@@ -3,9 +3,7 @@
 [![Live App](https://img.shields.io/badge/Live%20App-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://recipeoptimizer-arbdtzt7xfe4zt5ja3vcvg.streamlit.app)
 
 ## 🎥 YouTube Presentation
-> **Watch the 5-minute walkthrough:** *(Paste YouTube link here)*
-> 
-> *(Covers: Live end-result demo → 1. What I built → 2. How I built it)*
+> **Watch the 5-minute walkthrough:** https://youtu.be/KhSFLI4Ke8s?si=i9rjM-FkadlWf0As
 
 ---
 
@@ -59,10 +57,34 @@ flowchart TD
 - **Deployment Debugging:** Helped troubleshoot cloud deployment errors on Streamlit Community Cloud (database initialization race conditions and solver configuration).
 
 ### Shortcomings, Challenges & What AI Couldn't Do
-- **Cloud Solver Version Mismatches:** AI initially suggested `pulp.PULP_CBC_CMD`, which worked on older PuLP versions but threw an `AttributeError` on Streamlit Cloud's PuLP 4.x environment. I had to read the cloud tracebacks and switch to `pulp[cbc]` in `requirements.txt` with `COIN_CMD`.
-- **UX & Inventory Logic Bugs:** Early AI-generated pantry controls used decimal number inputs and a flat 100g low-stock threshold, which falsely flagged small snack packs (e.g., 3 packs of Dry-Roasted Edamame = 90g). Hands-on testing caught these issues, and I redesigned the pantry around whole-package `+1 / −1 / 0` buttons and `< 1.0 package` low-stock alerts.
-- **Ingredient Naming Consistency:** Without explicitly passing the live list of existing database ingredients into the Gemini prompt, the AI would create duplicate ingredients (e.g., `"tofu"` instead of `"Extra-Firm Tofu"`).
-- **Ephemeral Cloud Storage:** SQLite works seamlessly locally, but Streamlit Community Cloud wipes local `.db` files on server reboot—requiring a `@st.cache_resource` auto-initializer to safely rebuild from `schema.sql` and `seed.sql` on startup.
+- **Why I Avoided Autonomous Terminal Agents (Codex vs. Gemini):** While
+  terminal-based coding agents like Codex can generate and edit files
+  automatically, I intentionally chose not to use them for this project.
+  I don't enjoy working heavily in the terminal, and on a free account,
+  I risked burning through my token limit mid-project and getting stuck
+  with broken code. Even though switching back and forth between Gemini
+  and VS Code was a bit tedious, walking through changes step-by-step
+  gave me much better control and a real understanding of how the app
+  works—instead of letting my computer do everything as a black box.
+- **Cloud Solver Version Mismatches:** AI initially suggested
+  `pulp.PULP_CBC_CMD`, which worked on older PuLP versions but threw an
+  `AttributeError` on Streamlit Cloud's PuLP 4.x environment. I had to
+  read the cloud tracebacks and switch to `pulp[cbc]` in
+  `requirements.txt` with `COIN_CMD`.
+- **UX & Inventory Logic Bugs:** Early AI-generated pantry controls used
+  decimal number inputs and a flat 100g low-stock threshold, which
+  falsely flagged small snack packs (e.g., 3 packs of Dry-Roasted
+  Edamame = 90g). Hands-on testing caught these issues, and I redesigned
+  the pantry around whole-package `+1 / −1 / 0` buttons and
+  `< 1.0 package` low-stock alerts.
+- **Ingredient Naming Consistency:** Without explicitly passing the live
+  list of existing database ingredients into the Gemini prompt, the AI
+  would create duplicate ingredients (e.g., `"tofu"` instead of
+  `"Extra-Firm Tofu"`).
+- **Ephemeral Cloud Storage:** SQLite works seamlessly locally, but
+  Streamlit Community Cloud wipes local `.db` files on server
+  reboot—requiring a `@st.cache_resource` auto-initializer to safely
+  rebuild from `schema.sql` and `seed.sql` on startup.
 
 ---
 
@@ -94,7 +116,6 @@ flowchart TD
 ---
 
 ## 📸 Screenshots of the Tool in Action
-*(Save your screenshots into a `docs/images/` folder and update the filenames below)*
 
 | 3-Column Optimal Meal Plan | Live Pantry & Low-Stock Alerts |
 | :---: | :---: |
@@ -106,7 +127,7 @@ flowchart TD
 
 ---
 
-## 🚀 Setup Instructions (For Classmates)
+## 🚀 Setup Instructions
 
 ### Option 1: Try the Live App (No Setup Required)
 Open the deployed web app directly in your browser:
